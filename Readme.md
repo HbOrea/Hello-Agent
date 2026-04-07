@@ -24,3 +24,39 @@ hello-agents/
 │   │       ├── calculator.py     # 计算工具
 │   │       └── search.py         # 搜索工具
 └──
+
+
+docker 部署neo4j
+mac命令
+docker run -d \
+    --name neo4j-server \
+    -p 7474:7474 -p 7687:7687 \
+    -e NEO4J_AUTH=neo4j/password123 \
+    -e NEO4J_server_default__listen__address=0.0.0.0 \
+    neo4j:latest
+
+
+qdrant_store.py兼容新版处理
+
+search_result = self.client.query_points(
+                collection_name=self.collection_name,
+                query=query_vector,
+                query_filter=query_filter,
+                limit=limit,
+                score_threshold=score_threshold,
+                with_payload=True,
+                with_vectors=False
+            ).points
+
+count=0
+            info = {
+                "name": self.collection_name,
+                "vectors_count": count,
+                "indexed_vectors_count": collection_info.indexed_vectors_count,
+                "points_count": collection_info.points_count,
+                "segments_count": collection_info.segments_count,
+                "config": {
+                    "vector_size": self.vector_size,
+                    "distance": self.distance.value,
+                }
+            }
