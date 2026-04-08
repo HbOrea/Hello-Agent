@@ -35,6 +35,7 @@ docker run -d \
     -e NEO4J_server_default__listen__address=0.0.0.0 \
     neo4j:latest
 
+uv管理包
 
 qdrant_store.py兼容新版处理
 
